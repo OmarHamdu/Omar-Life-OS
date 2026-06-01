@@ -12,10 +12,16 @@ import {
   Moon,
   Sun,
   Zap,
+  Wallet,
+  Server,
+  Bell,
+  FileUp,
+  Plug,
+  LogOut,
 } from 'lucide-react';
 import { useTheme } from 'next-themes';
 import { cn } from '@/lib/utils';
-import { useRef, useSyncExternalStore } from 'react';
+import { useSyncExternalStore } from 'react';
 import { Button } from '@/components/ui/button';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { Separator } from '@/components/ui/separator';
@@ -33,10 +39,15 @@ const navItems: NavItem[] = [
   { id: 'habits', label: 'العادات', icon: Flame },
   { id: 'knowledge', label: 'المعرفة', icon: Code2 },
   { id: 'content', label: 'المحتوى', icon: Clapperboard },
+  { id: 'finance', label: 'المالية', icon: Wallet },
+  { id: 'servers', label: 'الخوادم', icon: Server },
+  { id: 'notifications', label: 'التنبيهات', icon: Bell },
+  { id: 'files', label: 'الملفات', icon: FileUp },
+  { id: 'integrations', label: 'التكاملات', icon: Plug },
 ];
 
 export default function DashboardSidebar() {
-  const { activeSection, setActiveSection } = useStore();
+  const { activeSection, setActiveSection, user, logout } = useStore();
   const { theme, setTheme } = useTheme();
   const mounted = useSyncExternalStore(
     (cb) => { cb(); return () => {}; },
@@ -52,24 +63,24 @@ export default function DashboardSidebar() {
         initial={{ x: 100, opacity: 0 }}
         animate={{ x: 0, opacity: 1 }}
         transition={{ duration: 0.4, ease: 'easeOut' }}
-        className="fixed right-0 top-0 h-screen w-[72px] bg-card/80 backdrop-blur-xl border-l border-border flex flex-col items-center py-6 z-50"
+        className="fixed right-0 top-0 h-screen w-[72px] bg-card/80 backdrop-blur-xl border-l border-border flex flex-col items-center py-4 z-50"
       >
         {/* Logo */}
         <motion.div
           initial={{ scale: 0 }}
           animate={{ scale: 1 }}
           transition={{ delay: 0.2, type: 'spring', stiffness: 200 }}
-          className="mb-6"
+          className="mb-3"
         >
           <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center shadow-lg shadow-amber-500/25">
             <Zap className="w-5 h-5 text-white" />
           </div>
         </motion.div>
 
-        <Separator className="w-8 mb-4 opacity-30" />
+        <Separator className="w-8 mb-3 opacity-30" />
 
         {/* Navigation */}
-        <nav className="flex flex-col items-center gap-2 flex-1">
+        <nav className="flex flex-col items-center gap-1 flex-1 overflow-y-auto custom-scrollbar py-1">
           {navItems.map((item, i) => {
             const Icon = item.icon;
             const isActive = activeSection === item.id;
@@ -78,7 +89,7 @@ export default function DashboardSidebar() {
                 key={item.id}
                 initial={{ x: 20, opacity: 0 }}
                 animate={{ x: 0, opacity: 1 }}
-                transition={{ delay: 0.1 * i, duration: 0.3 }}
+                transition={{ delay: 0.05 * i, duration: 0.3 }}
               >
                 <Tooltip>
                   <TooltipTrigger asChild>
@@ -87,7 +98,7 @@ export default function DashboardSidebar() {
                       size="icon"
                       onClick={() => setActiveSection(item.id)}
                       className={cn(
-                        'relative w-11 h-11 rounded-xl transition-all duration-300 group',
+                        'relative w-10 h-10 rounded-xl transition-all duration-300 group',
                         isActive
                           ? 'bg-primary text-primary-foreground shadow-md'
                           : 'text-muted-foreground hover:text-foreground hover:bg-accent'
@@ -100,10 +111,10 @@ export default function DashboardSidebar() {
                           transition={{ type: 'spring', stiffness: 350, damping: 30 }}
                         />
                       )}
-                      <Icon className="w-5 h-5 relative z-10" />
+                      <Icon className="w-4 h-4 relative z-10" />
                     </Button>
                   </TooltipTrigger>
-                  <TooltipContent side="left" className="font-medium">
+                  <TooltipContent side="left" className="font-medium text-xs">
                     {item.label}
                   </TooltipContent>
                 </Tooltip>
@@ -112,36 +123,48 @@ export default function DashboardSidebar() {
           })}
         </nav>
 
-        <Separator className="w-8 mb-4 opacity-30" />
+        <Separator className="w-8 mb-3 opacity-30" />
 
-        {/* Theme Toggle */}
-        {mounted && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.6 }}
-          >
+        {/* Bottom Actions */}
+        <div className="flex flex-col items-center gap-2">
+          {user && (
             <Tooltip>
               <TooltipTrigger asChild>
                 <Button
                   variant="ghost"
                   size="icon"
-                  onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-                  className="w-11 h-11 rounded-xl text-muted-foreground hover:text-foreground hover:bg-accent transition-all"
+                  onClick={logout}
+                  className="w-10 h-10 rounded-xl text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-all"
                 >
-                  {theme === 'dark' ? (
-                    <Sun className="w-5 h-5" />
-                  ) : (
-                    <Moon className="w-5 h-5" />
-                  )}
+                  <LogOut className="w-4 h-4" />
                 </Button>
               </TooltipTrigger>
-              <TooltipContent side="left" className="font-medium">
-                {theme === 'dark' ? 'الوضع الفاتح' : 'الوضع الداكن'}
+              <TooltipContent side="left" className="font-medium text-xs">
+                تسجيل الخروج
               </TooltipContent>
             </Tooltip>
-          </motion.div>
-        )}
+          )}
+
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+                className="w-10 h-10 rounded-xl text-muted-foreground hover:text-foreground hover:bg-accent transition-all"
+              >
+                {theme === 'dark' ? (
+                  <Sun className="w-4 h-4" />
+                ) : (
+                  <Moon className="w-4 h-4" />
+                )}
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent side="left" className="font-medium text-xs">
+              {theme === 'dark' ? 'الوضع الفاتح' : 'الوضع الداكن'}
+            </TooltipContent>
+          </Tooltip>
+        </div>
       </motion.aside>
     </TooltipProvider>
   );
