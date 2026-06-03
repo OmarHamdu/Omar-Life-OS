@@ -1,6 +1,6 @@
 'use client';
 
-import { useSyncExternalStore, useCallback } from 'react';
+import { useSyncExternalStore } from 'react';
 import { motion } from 'framer-motion';
 import { CalendarDays, Sparkles } from 'lucide-react';
 
@@ -13,30 +13,32 @@ const arabicMonths = [
   'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر',
 ];
 
-function getGreeting(): { text: string; subtext: string } {
+function getGreetingKey(): string {
   const hour = new Date().getHours();
-  if (hour >= 5 && hour < 12) {
-    return {
-      text: 'صباح النشاط والإنتاجية',
-      subtext: 'جاهز لأصعب مهمة؟ ابدأ يومك بطاقة إيجابية',
-    };
-  } else if (hour >= 12 && hour < 17) {
-    return {
-      text: 'مرحبًا في ذروة الإنتاج',
-      subtext: 'استمر في التركيز، أنت في أحسن أوقاتك',
-    };
-  } else if (hour >= 17 && hour < 21) {
-    return {
-      text: 'مساء الإبداع والهدوء',
-      subtext: 'وقت مثالي للعمل العميق والتركيز',
-    };
-  } else {
-    return {
-      text: 'وقت الراحة والاستعداد',
-      subtext: 'استعد ليوم جديد مليء بالإنجازات',
-    };
-  }
+  if (hour >= 5 && hour < 12) return 'morning';
+  if (hour >= 12 && hour < 17) return 'afternoon';
+  if (hour >= 17 && hour < 21) return 'evening';
+  return 'night';
 }
+
+const greetingData: Record<string, { text: string; subtext: string }> = {
+  morning: {
+    text: 'صباح النشاط والإنتاجية',
+    subtext: 'جاهز لأصعب مهمة؟ ابدأ يومك بطاقة إيجابية',
+  },
+  afternoon: {
+    text: 'مرحبًا في ذروة الإنتاج',
+    subtext: 'استمر في التركيز، أنت في أحسن أوقاتك',
+  },
+  evening: {
+    text: 'مساء الإبداع والهدوء',
+    subtext: 'وقت مثالي للعمل العميق والتركيز',
+  },
+  night: {
+    text: 'وقت الراحة والاستعداد',
+    subtext: 'استعد ليوم جديد مليء بالإنجازات',
+  },
+};
 
 function getFormattedDate(): string {
   const now = new Date();
@@ -47,9 +49,44 @@ function getFormattedDate(): string {
   return `${day}، ${date} ${month} ${year}`;
 }
 
-// External store for time-based updates
+// ---------------------------------------------------------------------------
+// Module-level cached snapshot — the ONLY place the snapshot object is created.
+// It is frozen and only replaced when the greeting key or date string actually
+// changes, so `useSyncExternalStore` never receives a new reference spuriously.
+// ---------------------------------------------------------------------------
+interface TimeSnapshot {
+  greeting: { text: string; subtext: string };
+  date: string;
+}
+
+let cachedSnapshot: TimeSnapshot | null = null;
+let cachedKey = '';
+
+function computeSnapshot(): TimeSnapshot {
+  const key = getGreetingKey() + '|' + getFormattedDate();
+  if (key === cachedKey && cachedSnapshot) return cachedSnapshot;
+  cachedKey = key;
+  cachedSnapshot = Object.freeze({
+    greeting: greetingData[getGreetingKey()],
+    date: getFormattedDate(),
+  });
+  return cachedSnapshot;
+}
+
+function getTimeSnapshot(): TimeSnapshot {
+  return computeSnapshot();
+}
+
+function getTimeServerSnapshot(): TimeSnapshot {
+  return computeSnapshot();
+}
+
+// ---------------------------------------------------------------------------
+// External store for time-based updates (fires every minute)
+// ---------------------------------------------------------------------------
 let timeListeners: Array<() => void> = [];
-function subscribeToTime(cb: () => void) {
+
+function subscribeToTime(cb: () => void): () => void {
   timeListeners.push(cb);
   const interval = setInterval(() => {
     timeListeners.forEach((listener) => listener());
@@ -60,24 +97,24 @@ function subscribeToTime(cb: () => void) {
   };
 }
 
-function getTimeSnapshot() {
-  return {
-    greeting: getGreeting(),
-    date: getFormattedDate(),
-  };
-}
+// ---------------------------------------------------------------------------
+// Hydration guard (SSR-safe boolean)
+// ---------------------------------------------------------------------------
+const mountedStore = {
+  subscribe: (cb: () => void) => { cb(); return () => {}; },
+  getSnapshot: () => true,
+  getServerSnapshot: () => false,
+};
 
 export default function SmartGreeting() {
-  const mounted = useSyncExternalStore(
-    (cb) => { cb(); return () => {}; },
-    () => true,
-    () => false
-  );
+  const mounted = useSyncExternalStore(mountedStore.subscribe, mountedStore.getSnapshot, mountedStore.getServerSnapshot);
 
+  // getTimeSnapshot returns the *same frozen object* as long as the greeting
+  // period and date string haven't changed, so React never re-renders in a loop.
   const { greeting, date } = useSyncExternalStore(
     subscribeToTime,
     getTimeSnapshot,
-    getTimeSnapshot
+    getTimeServerSnapshot,
   );
 
   if (!mounted) return null;
