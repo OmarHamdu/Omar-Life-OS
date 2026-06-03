@@ -18,6 +18,10 @@ import {
   FileUp,
   Plug,
   LogOut,
+  Briefcase,
+  GraduationCap,
+  Trophy,
+  BookOpen,
 } from 'lucide-react';
 import { useTheme } from 'next-themes';
 import { cn } from '@/lib/utils';
@@ -40,10 +44,14 @@ const navItems: NavItem[] = [
   { id: 'knowledge', label: 'المعرفة', icon: Code2 },
   { id: 'content', label: 'المحتوى', icon: Clapperboard },
   { id: 'finance', label: 'المالية', icon: Wallet },
+  { id: 'freelance', label: 'العمل الحر', icon: Briefcase },
+  { id: 'university', label: 'الجامعة', icon: GraduationCap },
   { id: 'servers', label: 'الخوادم', icon: Server },
   { id: 'notifications', label: 'التنبيهات', icon: Bell },
   { id: 'files', label: 'الملفات', icon: FileUp },
   { id: 'integrations', label: 'التكاملات', icon: Plug },
+  { id: 'leisure', label: 'الترفيه', icon: Trophy },
+  { id: 'journal', label: 'اليوميات', icon: BookOpen },
 ];
 
 export default function DashboardSidebar() {

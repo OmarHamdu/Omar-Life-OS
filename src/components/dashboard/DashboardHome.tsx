@@ -4,7 +4,7 @@ import { useStore } from '@/store/useStore';
 import { motion } from 'framer-motion';
 import SmartGreeting from './SmartGreeting';
 import StatsCards from './StatsCards';
-import { CheckCircle2, Circle, ListChecks, Flame, Timer, Code2, Clapperboard, Wallet, Server, Bell, FileUp, Plug } from 'lucide-react';
+import { CheckCircle2, Circle, ListChecks, Flame, Timer, Code2, Clapperboard, Wallet, Server, Bell, FileUp, Plug, Briefcase, GraduationCap, Trophy, BookOpen } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -17,10 +17,14 @@ const sectionCards: { id: ActiveSection; label: string; icon: React.ElementType;
   { id: 'knowledge', label: 'مستودع المعرفة', icon: Code2, color: 'text-emerald-400', bg: 'bg-emerald-500/10' },
   { id: 'content', label: 'تخطيط المحتوى', icon: Clapperboard, color: 'text-purple-400', bg: 'bg-purple-500/10' },
   { id: 'finance', label: 'المالية والميزانية', icon: Wallet, color: 'text-green-400', bg: 'bg-green-500/10' },
+  { id: 'freelance', label: 'العمل الحر', icon: Briefcase, color: 'text-teal-400', bg: 'bg-teal-500/10' },
+  { id: 'university', label: 'المساعد الأكاديمي', icon: GraduationCap, color: 'text-blue-400', bg: 'bg-blue-500/10' },
   { id: 'servers', label: 'مراقبة الخوادم', icon: Server, color: 'text-cyan-400', bg: 'bg-cyan-500/10' },
   { id: 'notifications', label: 'التنبيهات الآلية', icon: Bell, color: 'text-rose-400', bg: 'bg-rose-500/10' },
   { id: 'files', label: 'إدارة الملفات', icon: FileUp, color: 'text-indigo-400', bg: 'bg-indigo-500/10' },
   { id: 'integrations', label: 'التكاملات الخارجية', icon: Plug, color: 'text-violet-400', bg: 'bg-violet-500/10' },
+  { id: 'leisure', label: 'ركن الترفيه', icon: Trophy, color: 'text-red-400', bg: 'bg-red-500/10' },
+  { id: 'journal', label: 'اليوميات', icon: BookOpen, color: 'text-pink-400', bg: 'bg-pink-500/10' },
 ];
 
 export default function DashboardHome() {
@@ -121,7 +125,7 @@ export default function DashboardHome() {
         transition={{ delay: 0.5 }}
       >
         <h2 className="text-base font-semibold mb-3">الأقسام</h2>
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-7 gap-3">
           {sectionCards.map((section, i) => {
             const Icon = section.icon;
             return (

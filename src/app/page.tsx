@@ -11,10 +11,14 @@ import HabitStreaks from '@/components/dashboard/HabitStreaks';
 import KnowledgeBase from '@/components/dashboard/KnowledgeBase';
 import ContentPlanner from '@/components/dashboard/ContentPlanner';
 import FinanceTracker from '@/components/dashboard/FinanceTracker';
+import FreelanceHub from '@/components/dashboard/FreelanceHub';
+import UniversityHub from '@/components/dashboard/UniversityHub';
 import ServerMonitor from '@/components/dashboard/ServerMonitor';
 import NotificationCenter from '@/components/dashboard/NotificationCenter';
 import FileManager from '@/components/dashboard/FileManager';
 import IntegrationsPanel from '@/components/dashboard/IntegrationsPanel';
+import LeisureZone from '@/components/dashboard/LeisureZone';
+import Journal from '@/components/dashboard/Journal';
 import AuthPage from '@/components/dashboard/AuthPage';
 
 const sectionComponents: Record<ActiveSection, { component: React.ElementType; title: string }> = {
@@ -25,36 +29,33 @@ const sectionComponents: Record<ActiveSection, { component: React.ElementType; t
   knowledge: { component: KnowledgeBase, title: 'مستودع المعرفة' },
   content: { component: ContentPlanner, title: 'تخطيط المحتوى' },
   finance: { component: FinanceTracker, title: 'المالية والميزانية' },
+  freelance: { component: FreelanceHub, title: 'العمل الحر' },
+  university: { component: UniversityHub, title: 'المساعد الأكاديمي' },
   servers: { component: ServerMonitor, title: 'مراقبة الخوادم' },
   notifications: { component: NotificationCenter, title: 'مركز التنبيهات' },
   files: { component: FileManager, title: 'إدارة الملفات' },
   integrations: { component: IntegrationsPanel, title: 'التكاملات الخارجية' },
+  leisure: { component: LeisureZone, title: 'ركن الترفيه' },
+  journal: { component: Journal, title: 'اليوميات والذاكرة الثانية' },
 };
 
 function getSectionDescription(section: ActiveSection): string {
   switch (section) {
-    case 'tasks':
-      return 'نظّم مهامك حسب المسارات وأضفها لخطة اليوم';
-    case 'focus':
-      return 'مؤقت بومودورو لتقسيم وقت العمل العميق وتتبع التحديات';
-    case 'habits':
-      return 'تابع عاداتك الإيجابية وحافظ على سلسلة الإنجازات';
-    case 'knowledge':
-      return 'احفظ أكوادك المهمة والروابط في مكان واحد';
-    case 'content':
-      return 'خطط لمحتواك وتبع مراحل الإنتاج من الفكرة حتى النشر';
-    case 'finance':
-      return 'تتبع دخلك ومصروفاتك وأهداف التوفير';
-    case 'servers':
-      return 'راقب حالة خوادمك وشبكاتك لحظياً';
-    case 'notifications':
-      return 'إعداد بوت تليجرام والتنبيهات الآلية';
-    case 'files':
-      return 'ارفع وأدر ملفاتك ومرفقاتك';
-    case 'integrations':
-      return 'اربط حساباتك مع YouTube و GitHub و Trello';
-    default:
-      return '';
+    case 'tasks': return 'نظّم مهامك حسب المسارات وأضفها لخطة اليوم';
+    case 'focus': return 'مؤقت بومودورو لتقسيم وقت العمل العميق وتتبع التحديات';
+    case 'habits': return 'تابع عاداتك الإيجابية وحافظ على سلسلة الإنجازات';
+    case 'knowledge': return 'احفظ أكوادك المهمة والروابط في مكان واحد';
+    case 'content': return 'خطط لمحتواك وتبع مراحل الإنتاج من الفكرة حتى النشر';
+    case 'finance': return 'تتبع دخلك ومصروفاتك وأهداف التوفير';
+    case 'freelance': return 'متابعة مشاريع العمل الحر وأهداف التوفير';
+    case 'university': return 'عداد الامتحانات ومستودع المراجع الأكاديمية';
+    case 'servers': return 'راقب حالة خوادمك وشبكاتك لحظياً';
+    case 'notifications': return 'إعداد بوت تليجرام والتنبيهات الآلية';
+    case 'files': return 'ارفع وأدر ملفاتك ومرفقاتك';
+    case 'integrations': return 'اربط حساباتك مع YouTube و GitHub و Trello';
+    case 'leisure': return 'أخبار الكورة ومفكرة الجيمينج';
+    case 'journal': return 'اكتب أفكارك وقيّم يومك لتقليل الضغط';
+    default: return '';
   }
 }
 
@@ -78,12 +79,9 @@ export default function LifeOSPage() {
           useStore.getState().logout();
         }
       })
-      .catch(() => {
-        // On error, keep existing state
-      });
+      .catch(() => {});
   }, [token]);
 
-  // Show login page if not authenticated
   if (!user) {
     return <AuthPage />;
   }
@@ -92,12 +90,8 @@ export default function LifeOSPage() {
 
   return (
     <div className="min-h-screen bg-background">
-      {/* Sidebar */}
       <DashboardSidebar />
-
-      {/* Main Content */}
       <main className="mr-[72px] p-4 md:p-6 lg:p-8 max-w-6xl mx-auto">
-        {/* Page Title */}
         <motion.div
           key={activeSection}
           initial={{ opacity: 0, y: -10 }}
@@ -113,8 +107,6 @@ export default function LifeOSPage() {
             </p>
           )}
         </motion.div>
-
-        {/* Section Content */}
         <AnimatePresence mode="wait">
           <SectionComponent key={activeSection} />
         </AnimatePresence>

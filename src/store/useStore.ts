@@ -127,7 +127,11 @@ export type ActiveSection =
   | 'servers'
   | 'notifications'
   | 'files'
-  | 'integrations';
+  | 'integrations'
+  | 'freelance'
+  | 'university'
+  | 'leisure'
+  | 'journal';
 
 interface PomodoroState {
   isRunning: boolean;

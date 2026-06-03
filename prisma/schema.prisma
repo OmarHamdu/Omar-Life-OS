@@ -16,14 +16,19 @@ model User {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  accounts         Account[]
-  sessions         Session[]
-  financeRecords   FinanceRecord[]
-  savingGoals      SavingGoal[]
-  servers          ServerMonitor[]
-  uploadedFiles    UploadedFile[]
-  notificationConfigs NotificationConfig[]
-  integrationConfigs IntegrationConfig[]
+  accounts             Account[]
+  sessions             Session[]
+  financeRecords       FinanceRecord[]
+  savingGoals          SavingGoal[]
+  servers              ServerMonitor[]
+  uploadedFiles        UploadedFile[]
+  notificationConfigs  NotificationConfig[]
+  integrationConfigs   IntegrationConfig[]
+  freelanceGigs        FreelanceGig[]
+  exams                Exam[]
+  academicRefs         AcademicRef[]
+  gameNotes            GameNote[]
+  journalEntries       JournalEntry[]
 }
 
 model Account {
@@ -67,8 +72,8 @@ model FinanceRecord {
   userId      String
   title       String
   amount      Float
-  type        String   // "income" or "expense"
-  category    String   // "freelance", "salary", "course", "hardware", "travel", "other"
+  type        String
+  category    String
   description String?
   date        String
   createdAt   DateTime @default(now())
@@ -78,15 +83,15 @@ model FinanceRecord {
 }
 
 model SavingGoal {
-  id          String   @id @default(cuid())
-  userId      String
-  title       String
-  targetAmount Float
-  currentAmount Float  @default(0)
-  emoji       String   @default("🎯")
-  deadline    String?
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  id            String   @id @default(cuid())
+  userId        String
+  title         String
+  targetAmount  Float
+  currentAmount Float    @default(0)
+  emoji         String   @default("🎯")
+  deadline      String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
@@ -97,8 +102,8 @@ model ServerMonitor {
   name      String
   host      String
   port      Int      @default(80)
-  protocol  String   @default("http") // "http", "https", "ssh", "ping"
-  status    String   @default("unknown") // "online", "offline", "unknown"
+  protocol  String   @default("http")
+  status    String   @default("unknown")
   lastCheck String?
   uptime    Float    @default(0)
   createdAt DateTime @default(now())
@@ -114,20 +119,20 @@ model UploadedFile {
   filepath  String
   mimetype  String
   size      Int
-  category  String   @default("general") // "design", "script", "receipt", "general"
+  category  String   @default("general")
   createdAt DateTime @default(now())
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
 
 model NotificationConfig {
-  id          String   @id @default(cuid())
-  userId      String
-  type        String   @default("telegram") // "telegram", "email", "webhook"
-  enabled     Boolean  @default(true)
-  config      String   // JSON string for bot token, chat id, etc.
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  id        String   @id @default(cuid())
+  userId    String
+  type      String   @default("telegram")
+  enabled   Boolean  @default(true)
+  config    String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
@@ -135,9 +140,84 @@ model NotificationConfig {
 model IntegrationConfig {
   id        String   @id @default(cuid())
   userId    String
-  platform  String   // "youtube", "github", "trello"
-  config    String   // JSON string for API keys, tokens, etc.
+  platform  String
+  config    String
   enabled   Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model FreelanceGig {
+  id          String   @id @default(cuid())
+  userId      String
+  title       String
+  client      String?
+  amount      Float
+  currency    String   @default("USD")
+  status      String   @default("active")
+  deadline    String?
+  description String?
+  notes       String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Exam {
+  id         String   @id @default(cuid())
+  userId     String
+  courseName String
+  examType   String   @default("final")
+  examDate   String
+  examTime   String?
+  location   String?
+  notes      String?
+  color      String   @default("#f59e0b")
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model AcademicRef {
+  id         String   @id @default(cuid())
+  userId     String
+  title      String
+  type       String   @default("link")
+  url        String?
+  content    String?
+  courseName String?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model GameNote {
+  id         String   @id @default(cuid())
+  userId     String
+  title      String
+  gameName   String   @default("eFootball")
+  category   String   @default("tactic")
+  formation  String?
+  content    String
+  rating     Int?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model JournalEntry {
+  id        String   @id @default(cuid())
+  userId    String
+  title     String
+  content   String
+  mood      String   @default("neutral")
+  type      String   @default("reflection")
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
