@@ -4,7 +4,11 @@ import { useStore } from '@/store/useStore';
 import { motion } from 'framer-motion';
 import SmartGreeting from './SmartGreeting';
 import StatsCards from './StatsCards';
-import { CheckCircle2, Circle, ListChecks, Flame, Timer, Code2, Clapperboard, Wallet, Server, Bell, FileUp, Plug, Briefcase, GraduationCap, Trophy, BookOpen } from 'lucide-react';
+import {
+  CheckCircle2, Circle, ListChecks, Flame, Timer, Code2, Clapperboard,
+  Wallet, Server, Bell, FileUp, Plug, Briefcase, GraduationCap, Trophy,
+  BookOpen, Sparkles, Droplets, Calendar, Headphones, Users, TreePine,
+} from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -25,6 +29,13 @@ const sectionCards: { id: ActiveSection; label: string; icon: React.ElementType;
   { id: 'integrations', label: 'التكاملات الخارجية', icon: Plug, color: 'text-violet-400', bg: 'bg-violet-500/10' },
   { id: 'leisure', label: 'ركن الترفيه', icon: Trophy, color: 'text-red-400', bg: 'bg-red-500/10' },
   { id: 'journal', label: 'اليوميات', icon: BookOpen, color: 'text-pink-400', bg: 'bg-pink-500/10' },
+  // New sections
+  { id: 'spiritual', label: 'الركن الإيماني', icon: Sparkles, color: 'text-emerald-300', bg: 'bg-emerald-500/10' },
+  { id: 'health', label: 'الصحة والطاقة', icon: Droplets, color: 'text-sky-300', bg: 'bg-sky-500/10' },
+  { id: 'schedule', label: 'الجدول الزمني', icon: Calendar, color: 'text-violet-300', bg: 'bg-violet-500/10' },
+  { id: 'ambient', label: 'أصوات التركيز', icon: Headphones, color: 'text-purple-300', bg: 'bg-purple-500/10' },
+  { id: 'crm', label: 'إدارة العلاقات', icon: Users, color: 'text-pink-300', bg: 'bg-pink-500/10' },
+  { id: 'skills', label: 'شجرة المهارات', icon: TreePine, color: 'text-lime-400', bg: 'bg-lime-500/10' },
 ];
 
 export default function DashboardHome() {
@@ -133,7 +144,7 @@ export default function DashboardHome() {
                 key={section.id}
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: 0.5 + i * 0.05 }}
+                transition={{ delay: 0.5 + i * 0.04 }}
               >
                 <Card
                   className="border-border/50 cursor-pointer hover:shadow-md transition-all hover:-translate-y-0.5"

@@ -22,6 +22,13 @@ import {
   GraduationCap,
   Trophy,
   BookOpen,
+  Sparkles,
+  Heart,
+  Droplets,
+  Calendar,
+  Headphones,
+  Users,
+  TreePine,
 } from 'lucide-react';
 import { useTheme } from 'next-themes';
 import { cn } from '@/lib/utils';
@@ -52,6 +59,13 @@ const navItems: NavItem[] = [
   { id: 'integrations', label: 'التكاملات', icon: Plug },
   { id: 'leisure', label: 'الترفيه', icon: Trophy },
   { id: 'journal', label: 'اليوميات', icon: BookOpen },
+  // New sections
+  { id: 'spiritual', label: 'الركن الإيماني', icon: Sparkles },
+  { id: 'health', label: 'الصحة والطاقة', icon: Droplets },
+  { id: 'schedule', label: 'الجدول الزمني', icon: Calendar },
+  { id: 'ambient', label: 'أصوات التركيز', icon: Headphones },
+  { id: 'crm', label: 'إدارة العلاقات', icon: Users },
+  { id: 'skills', label: 'شجرة المهارات', icon: TreePine },
 ];
 
 export default function DashboardSidebar() {
@@ -97,7 +111,7 @@ export default function DashboardSidebar() {
                 key={item.id}
                 initial={{ x: 20, opacity: 0 }}
                 animate={{ x: 0, opacity: 1 }}
-                transition={{ delay: 0.05 * i, duration: 0.3 }}
+                transition={{ delay: 0.03 * i, duration: 0.3 }}
               >
                 <Tooltip>
                   <TooltipTrigger asChild>

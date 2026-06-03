@@ -20,6 +20,14 @@ import IntegrationsPanel from '@/components/dashboard/IntegrationsPanel';
 import LeisureZone from '@/components/dashboard/LeisureZone';
 import Journal from '@/components/dashboard/Journal';
 import AuthPage from '@/components/dashboard/AuthPage';
+// New sections
+import SpiritualHub from '@/components/dashboard/SpiritualHub';
+import HealthDashboard from '@/components/dashboard/HealthDashboard';
+import RadarSchedule from '@/components/dashboard/RadarSchedule';
+import AmbientPlayer from '@/components/dashboard/AmbientPlayer';
+import PersonalCRM from '@/components/dashboard/PersonalCRM';
+import SkillTree from '@/components/dashboard/SkillTree';
+import FloatingBell from '@/components/dashboard/FloatingBell';
 
 const sectionComponents: Record<ActiveSection, { component: React.ElementType; title: string }> = {
   home: { component: DashboardHome, title: 'الرئيسية' },
@@ -37,6 +45,13 @@ const sectionComponents: Record<ActiveSection, { component: React.ElementType; t
   integrations: { component: IntegrationsPanel, title: 'التكاملات الخارجية' },
   leisure: { component: LeisureZone, title: 'ركن الترفيه' },
   journal: { component: Journal, title: 'اليوميات والذاكرة الثانية' },
+  // New sections
+  spiritual: { component: SpiritualHub, title: 'الركن الإيماني والروحي' },
+  health: { component: HealthDashboard, title: 'الصحة والطاقة' },
+  schedule: { component: RadarSchedule, title: 'الرادار والجدول الزمني' },
+  ambient: { component: AmbientPlayer, title: 'وضع التركيز العميق' },
+  crm: { component: PersonalCRM, title: 'إدارة العلاقات' },
+  skills: { component: SkillTree, title: 'شجرة المهارات والأبحاث' },
 };
 
 function getSectionDescription(section: ActiveSection): string {
@@ -55,6 +70,12 @@ function getSectionDescription(section: ActiveSection): string {
     case 'integrations': return 'اربط حساباتك مع YouTube و GitHub و Trello';
     case 'leisure': return 'أخبار الكورة ومفكرة الجيمينج';
     case 'journal': return 'اكتب أفكارك وقيّم يومك لتقليل الضغط';
+    case 'spiritual': return 'مواقيت الصلاة ومتتبع الأذكار وورد القرآن';
+    case 'health': return 'عداد المياه والدايت ومتتبع النوم والتمارين';
+    case 'schedule': return 'الجدول الزمني المدمج مع تنبيهات الامتحانات';
+    case 'ambient': return 'شغل أصوات مريحة أثناء كتابة الأكواد والمذاكرة';
+    case 'crm': return 'تابع تواصلك مع العائلة والأصدقاء والشركاء';
+    case 'skills': return 'خريطة الطريق التقنية لمهاراتك وأبحاثك';
     default: return '';
   }
 }
@@ -91,6 +112,8 @@ export default function LifeOSPage() {
   return (
     <div className="min-h-screen bg-background">
       <DashboardSidebar />
+      {/* Floating Bell - always visible when logged in */}
+      <FloatingBell />
       <main className="mr-[72px] p-4 md:p-6 lg:p-8 max-w-6xl mx-auto">
         <motion.div
           key={activeSection}
